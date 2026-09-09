@@ -10,3 +10,6 @@ wininfo*.txt
 sbpid.txt
 Settings_before.ini
 
+_dbgtest.js
+_minimal.js
+
