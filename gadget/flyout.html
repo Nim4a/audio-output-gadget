@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<style>
+body { margin:0; padding:8px 10px; width:262px; background:#1f2733;
+       font-family:"Segoe UI",Tahoma,sans-serif; color:#e8f0ff; overflow:hidden; }
+h3 { margin:0 0 8px 0; font-size:13px; color:#fff; }
+#list div.row { padding:5px 7px; margin:2px 0; border-radius:5px; cursor:pointer;
+                font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#list div.row:hover { background:#2c3a52; }
+#list div.row.cur { background:#2f5ea5; color:#fff; font-weight:bold; }
+#volbox { margin-top:8px; display:flex; align-items:center; gap:8px; }
+#vol { flex:1; }
+#vt { font-size:12px; width:40px; text-align:right; }
+#muteBtn { margin-top:6px; padding:4px 10px; font-size:11px; cursor:pointer;
+           background:#2c3a52; color:#fff; border:1px solid #46607f; border-radius:4px; display:inline-block; }
+#err { color:#f66; font-size:11px; margin-top:4px; }
+</style>
+</head>
+<body>
+<h3>Playback devices</h3>
+<div id="list"></div>
+<div id="volbox">
+  <input type="range" id="vol" min="0" max="100" value="50" />
+  <span id="vt">50%</span>
+</div>
+<div id="muteBtn">Mute / Unmute</div>
+<div id="err"></div>
+<script type="text/javascript">
+var shell, fso, EXE = "";
+var OUT = "audioswitch_out.txt";
+
+function init() {
+  shell = new ActiveXObject("WScript.Shell");
+  fso = new ActiveXObject("Scripting.FileSystemObject");
+  EXE = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\\AudioSwitch\\AudioSwitch.exe");
+  vol.onchange = function () { act("vol " + vol.value); };
+  muteBtn.onclick = function () { act("mute"); };
+  load();
+}
+
+function act(args) {
+  try { shell.Run('"' + EXE + '" ' + args, 0, true); } catch (e) { }
+  load();
+}
+
+function load() {
+  try {
+    var p = shell.ExpandEnvironmentStrings("%TEMP%") + "\\" + OUT;
+    if (!fso.FileExists(p)) { err.textContent = "no state file"; return; }
+    var f = fso.OpenTextFile(p, 1, false, -1);  // read, Unicode (UTF-16)
+    var body = f.ReadAll(); f.Close();
+    if (body.length && body.charCodeAt(0) === 0xFFFE) body = body.substring(1);
+    var devs = [], defIdx = 0, v = -1, m = 0;
+    var lines = body.split("\n");
+    for (var k = 0; k < lines.length; k++) {
+      var t = lines[k].replace(/\r/g, "");
+      if (t.indexOf("DEV|") === 0) {
+        var a = t.indexOf("|", 4);
+        devs.push({ i: parseInt(t.substring(4, a), 10), name: t.substring(a + 1) });
+      } else if (t.indexOf("DEFAULT|") === 0) {
+        defIdx = parseInt(t.substring(8), 10);
+      } else if (t.indexOf("VOLUME|") === 0) {
+        var parts = t.substring(7).split("|");
+        v = parseInt(parts[0], 10);
+        m = parseInt(parts[1], 10);
+      } else if (t.indexOf("ERROR|") === 0) {
+        err.textContent = t.substring(6);
+        return;
+      }
+    }
+    var html = "";
+    for (var k = 0; k < devs.length; k++) {
+      var d = devs[k];
+      html += '<div class="row' + (d.i === defIdx ? ' cur' : '') + '" onclick="act(\'set ' + d.i + '\')">' + d.name + '</div>';
+    }
+    list.innerHTML = html;
+    if (v >= 0) { vol.value = v; vt.textContent = v + "%"; }
+    muteBtn.textContent = (m === 1) ? "Unmute" : "Mute";
+    err.textContent = "";
+  } catch (e) { err.textContent = "err"; }
+}
+init();
+</script>
+</body>
+</html>

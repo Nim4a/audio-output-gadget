@@ -1,0 +1,96 @@
+﻿<html>
+<head>
+	<title>Audio Output Settings</title>
+	<style type="text/css">
+		body { width: 290; height: 210; margin: 0; padding: 10px 12px;
+		       font-family: "Segoe UI", Tahoma, sans-serif; font-size: 12px; color: #333; }
+		.sec { margin-bottom: 12px; }
+		.sec b { display: block; margin-bottom: 3px; color: #1a3a6b; font-size: 12px; }
+		select { width: 280; font-size: 12px; }
+		input.txt { width: 60; font-size: 12px; }
+		.small { color: #777; font-size: 11px; }
+	</style>
+	<script type="text/javascript" language="javascript">
+	System.Gadget.onSettingsClosing = SettingsClosing;
+
+	function SettingsClosing(event) {
+		if (event.closeAction == event.Action.commit) saveSettings();
+		event.cancel = false;
+	}
+
+	function saveSettings() {
+		System.Gadget.Settings.writeString("size",   sizeSel.value);
+		System.Gadget.Settings.writeString("theme",  themeSel.value);
+		System.Gadget.Settings.writeString("accent", accentSel.value);
+		System.Gadget.Settings.writeString("radius", radiusSel.value);
+		System.Gadget.Settings.writeString("poll",   pollIn.value);
+	}
+
+	function loadSettings() {
+		var v;
+		v = System.Gadget.Settings.readString("size");
+		sizeSel.value = (v == "") ? "medium" : v;
+		v = System.Gadget.Settings.readString("theme");
+		themeSel.value = (v == "") ? "dark" : v;
+		v = System.Gadget.Settings.readString("accent");
+		accentSel.value = (v == "") ? "" : v;
+		v = System.Gadget.Settings.readString("radius");
+		radiusSel.value = (v == "") ? "12" : v;
+		v = System.Gadget.Settings.readString("poll");
+		pollIn.value = (v == "") ? "2" : v;
+	}
+	</script>
+</head>
+<body onload="loadSettings();">
+	<div class="sec"><b>Gadget size</b>
+		<select id="sizeSel">
+			<option value="small">Small (150 x 80)</option>
+			<option value="medium">Medium (210 x 104)</option>
+			<option value="large">Large (260 x 128)</option>
+		</select>
+	</div>
+	<div class="sec"><b>Color theme</b>
+		<select id="themeSel">
+			<option value="dark">Dark navy (blue accent)</option>
+			<option value="black">Black (green accent)</option>
+			<option value="blue">Deep blue</option>
+			<option value="light">Light gray</option>
+			<option value="glass">Glass (translucent)</option>
+			<option value="pink">Pink</option>
+			<option value="purple">Purple</option>
+			<option value="green">Green</option>
+			<option value="orange">Orange</option>
+			<option value="red">Red</option>
+		</select>
+	</div>
+	<div class="sec"><b>Accent color (bar / volume)</b>
+		<select id="accentSel">
+			<option value="">Theme default</option>
+			<option value="blue">Blue</option>
+			<option value="pink">Pink</option>
+			<option value="magenta">Magenta</option>
+			<option value="purple">Purple</option>
+			<option value="green">Green</option>
+			<option value="lime">Lime</option>
+			<option value="orange">Orange</option>
+			<option value="red">Red</option>
+			<option value="yellow">Yellow</option>
+			<option value="cyan">Cyan</option>
+			<option value="white">White</option>
+			<option value="gold">Gold</option>
+		</select>
+	</div>
+	<div class="sec"><b>Corner rounding</b>
+		<select id="radiusSel">
+			<option value="0">Square</option>
+			<option value="6">Slight</option>
+			<option value="12">Rounded</option>
+			<option value="18">Very rounded</option>
+		</select>
+	</div>
+	<div class="sec"><b>Refresh every (seconds)</b>
+		<input type="text" id="pollIn" class="txt" maxlength="2" />
+		<span class="small">(1 to 10)</span>
+	</div>
+</body>
+</html>

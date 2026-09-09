@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<gadget>
+  <name>Audio Output</name>
+  <namespace>nima.audioout</namespace>
+  <version>2.0</version>
+  <author name="nima"></author>
+  <copyright>© 2026</copyright>
+  <description>Control the active audio output device: switch device, volume, mute. Click device name to switch, wheel to change volume, double-click speaker for mixer.</description>
+  <icons>
+    <icon height="48" width="48" src="images/icon48.png" />
+  </icons>
+  <hosts>
+    <host name="sidebar">
+      <base type="HTML" apiVersion="1.0.0" src="gadget.html" />
+      <permissions>Full</permissions>
+      <platform minPlatformVersion="1.0" />
+      <defaultImage src="images/icon.png" />
+      <autoscaleDPI>true</autoscaleDPI>
+      <settings src="settings.html" />
+    </host>
+  </hosts>
+</gadget>
