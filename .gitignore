@@ -1,15 +1,16 @@
-_*.js
-_*.ps1
-screen*.png
-*.jpg
-gadget_*.png
-ctxmenu.png
-sidebar_crop.png
-final_show.png
-wininfo*.txt
-sbpid.txt
-Settings_before.ini
+# Gadget source of truth
+gadget/
 
-_dbgtest.js
-_minimal.js
+# Installable packages (built from gadget/, not source)
+AudioOutput.gadget
+AudioOutput_v1.gadget
+AudioOutput_v2.gadget
+AudioOutput_v3.gadget
+AudioOutput_v4.gadget
+AudioOutput_v5.gadget
 
+# Probe files
+_jstest.js
+_js.js
+_tl.js
+_tl2.js
