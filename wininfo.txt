@@ -1,1 +1,0 @@
-3805838 vis=True rect=(1973,548)-(2260,684) class='BasicWindow' title='Audio Output'

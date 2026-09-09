@@ -1,0 +1,12 @@
+_*.js
+_*.ps1
+screen*.png
+*.jpg
+gadget_*.png
+ctxmenu.png
+sidebar_crop.png
+final_show.png
+wininfo*.txt
+sbpid.txt
+Settings_before.ini
+
